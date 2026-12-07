@@ -38,13 +38,14 @@ local CANDIDATES = {
     'XS-Dispatch', 'ps-dispatch', 'qs-dispatch', 'cd_dispatch', 'core_dispatch', 'rcore_dispatch', 'linden_outlawalert',
 }
 
-do
+function Dispatch.Detect()
     local forced = Config.Bridges.dispatch
     if forced == 'none' then
         Dispatch.name = nil
     elseif forced ~= 'auto' then
         Dispatch.name = forced
     else
+        Dispatch.name = nil
         for _, resource in ipairs(CANDIDATES) do
             if GetResourceState(resource) == 'started' then
                 Dispatch.name = resource
@@ -52,7 +53,16 @@ do
             end
         end
     end
+    return Dispatch.name
 end
+
+Dispatch.Detect()
+
+AddEventHandler('onResourceStart', function(resource)
+    for _, candidate in ipairs(CANDIDATES) do
+        if candidate == resource then Dispatch.Detect() return end
+    end
+end)
 
 local function jobs()
     return Config.Illegal.policeJobs or { 'police' }

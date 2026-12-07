@@ -2,6 +2,12 @@
 
 All notable changes to **XS-Trucking**.
 
+## [3.0.3] — 2026-12-07
+
+- Police alerts work even if your dispatch starts later
+
+Replace everything except your config.lua. No SQL to run.
+
 ## [3.0.2] — 2026-10-30
 
 - Logging out ends your run, takes you out of your co-op lobby and clears invites
